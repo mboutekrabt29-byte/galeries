@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Galerie de produits</title>
+
+  <style>
+    :root {
+      --couleur-fond: #f4f4f4;
+      --fond-carte: #ffffff;
+      --texte: #222;
+      --accent: #4f46e5;
+    }
+
+    body.sombre {
+      --couleur-fond: #121212;
+      --fond-carte: #1e1e1e;
+      --texte: #f4f4f4;
+      --accent: #818cf8;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--couleur-fond);
+      color: var(--texte);
+      transition: background 0.4s, color 0.4s;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+    }
+
+    button {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      background: var(--accent);
+      color: white;
+      font-weight: bold;
+    }
+
+    .galerie {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 40px;
+    }
+
+    .carte {
+      background: var(--fond-carte);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      opacity: 0;
+      transform: translateY(20px);
+      transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease,
+        opacity 0.8s ease;
+    }
+
+    .carte.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .carte:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    .carte img {
+      width: 100%;
+      border-radius: 12px;
+    }
+
+    .carte h3 {
+      margin: 15px 0 10px;
+    }
+
+    .carte p {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Galerie de produits</h1>
+    <button id="changerTheme">🌙 Mode sombre</button>
+  </header>
+
+  <section class="galerie">
+    <div class="carte">
+      <img src="https://media.sephora.eu/content/dam/digital/pim/published/H/HUDA_BEAUTY/746551/359192-media_swatch.jpg?scaleWidth=undefined&scaleHeight=undefined&scaleMode=undefined" alt="Produit 1">
+      <h3>Gloss Huda HUDA BEAUTY ✨</h3>
+      <p>Un gloss nourrissant, pour des lèvres plus brillantes et plus pulpeuses.</p>
+    </div>
+
+    <div class="carte">
+      <img src="https://www.byrdie.com/thmb/Rpl4cojHBwYJkZB7R_hOSy-h-_U=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/HudaBeautyLede-3e0f92032c6849d9b3e690f8edf304a7.jpg" alt="Produit 2">
+      <h3>Fond de Teint "Easy Blur" 🔆</h3>
+      <p>Mieux qu'un filtre ! Notre Easy Blur Foundation est un fond de teint filtre léger ultra-fluide et lissant pour un fini naturel et aérien en un geste.</p>
+    </div>
+
+    <div class="carte">
+      <img src="https://media.sephora.eu/content/dam/digital/pim/published/H/HUDA_BEAUTY/746552/359193-media_swatch.jpg?scaleWidth=undefined&scaleHeight=undefined&scaleMode=undefined" alt="Produit 3">
+      <h3>Poudre Libre HUDA BEAUTY 🩷 </h3>
+      <p>Une poudre fixante légèrement pigmentée et ultra-illuminatrice pour réaliser son baking, estomper les ridules et les pores, et fixer le maquillage pendant 18 heures avec un fini aérien.</p>
+    </div>
+  </section>
+
+  <script>
+    const boutonTheme = document.getElementById("changerTheme");
+    const corps = document.body;
+
+    boutonTheme.addEventListener("click", () => {
+      corps.classList.toggle("sombre");
+
+      boutonTheme.textContent = corps.classList.contains("sombre")
+        ? "☀️ Glow UP"
+        : "🌙 Glodw down";
+    });
+
+    // Animation d'apparition en fondu
+    const cartes = document.querySelectorAll(".carte");
+
+    window.addEventListener("load", () => {
+      cartes.forEach((carte, index) => {
+        setTimeout(() => {
+          carte.classList.add("visible");
+        }, index * 200);
+      });
+    });
+  </script>
+
+</body>
+</html>
